@@ -52,10 +52,66 @@ export function paintWarung(ctx, state) {
     ctx.closePath();
     ctx.fill();
   }
-  // The tide almanac, pinned to the wall.
+  // A dusk window on the left wall: the sea and the waiting boats outside,
+  // so the middle of the wall is not one flat brown field. It sits below the
+  // banner ribbon, which dips to about y 210 at this x.
+  ctx.save();
+  const dusk = ctx.createLinearGradient(0, 230, 0, 360);
+  dusk.addColorStop(0, '#8E3B5E');
+  dusk.addColorStop(0.6, '#F2A35E');
+  dusk.addColorStop(1, '#2F6F86');
+  ctx.fillStyle = dusk;
+  ctx.fillRect(110, 230, 150, 130);
+  ctx.strokeStyle = PALETTE.woodDark;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(110, 230, 150, 130);
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(185, 230);
+  ctx.lineTo(185, 360);
+  ctx.moveTo(110, 300);
+  ctx.lineTo(260, 300);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.woodDark;
+  ctx.beginPath();
+  ctx.moveTo(150, 340);
+  ctx.lineTo(220, 340);
+  ctx.lineTo(212, 350);
+  ctx.lineTo(158, 350);
+  ctx.closePath();
+  ctx.fill();
+  paintGlow(ctx, 185, 338, 26, 0.7);
+  ctx.fillStyle = PALETTE.lampGlow;
+  ctx.beginPath();
+  ctx.arc(185, 338, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  // A shelf of jars on the right wall, between the almanac and the radio.
+  ctx.save();
+  ctx.fillStyle = PALETTE.woodDark;
+  ctx.fillRect(640, 306, 280, 12);
+  for (let i = 0; i < 3; i += 1) {
+    const jx = 680 + i * 90;
+    ctx.fillStyle = 'rgba(244, 230, 200, 0.85)';
+    ctx.beginPath();
+    ctx.roundRect(jx - 20, 258, 40, 48, 6);
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#B03A2E';
+    ctx.fillRect(jx - 20, 252, 40, 8);
+    ctx.fillStyle = '#E8B04B';
+    ctx.beginPath();
+    ctx.arc(jx, 282, 9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+  // The tide almanac, pinned to the wall below the banner ribbon, so its
+  // title is never covered: the banner ends near y 182.
   ctx.fillStyle = PALETTE.paper;
   ctx.beginPath();
-  ctx.roundRect(470, 150, 120, 150, 6);
+  ctx.roundRect(470, 210, 120, 150, 6);
   ctx.fill();
   ctx.strokeStyle = PALETTE.ink;
   ctx.lineWidth = 2;
@@ -63,12 +119,12 @@ export function paintWarung(ctx, state) {
   ctx.fillStyle = PALETTE.ink;
   ctx.font = 'bold 20px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('ALMANAK', 530, 176);
+  ctx.fillText('ALMANAK', 530, 236);
   ctx.font = '18px Georgia, serif';
-  ctx.fillText('PASANG', 530, 204);
-  ctx.fillText('Bulan ◐ HALF', 530, 232);
-  ctx.fillText('Pasang ● FULL', 530, 258);
-  ctx.fillText('Angin ○ NEW', 530, 284);
+  ctx.fillText('PASANG', 530, 264);
+  ctx.fillText('Bulan ◐ HALF', 530, 292);
+  ctx.fillText('Pasang ● FULL', 530, 318);
+  ctx.fillText('Angin ○ NEW', 530, 344);
   // The radio on its shelf.
   ctx.fillStyle = PALETTE.woodDark;
   ctx.fillRect(1000, 300, 110, 60);
@@ -82,16 +138,19 @@ export function paintWarung(ctx, state) {
   ctx.moveTo(1080, 300);
   ctx.lineTo(1100, 260);
   ctx.stroke();
-  // The kerupuk tin on the counter's end.
+  // The kerupuk tin on the counter's end, clear of the dialogue box's left
+  // edge (the box starts at x 320, so the tin and its label sit left of it).
   ctx.fillStyle = '#B03A2E';
   ctx.beginPath();
-  ctx.roundRect(300, 500, 64, 56, 8);
+  ctx.roundRect(246, 500, 64, 56, 8);
   ctx.fill();
   ctx.strokeStyle = PALETTE.ink;
   ctx.stroke();
   ctx.fillStyle = PALETTE.paper;
   ctx.font = 'bold 17px Georgia, serif';
-  ctx.fillText('KERUPUK', 332, 532);
+  // The label sits below the tin, as a caption: the shot cursor hovers the tin
+  // itself, and a label on it would hide behind the cursor.
+  ctx.fillText('KERUPUK', 278, 572);
   // The spare oil tin behind the counter.
   ctx.fillStyle = '#5A7A8A';
   ctx.beginPath();
@@ -113,9 +172,12 @@ export function paintWarung(ctx, state) {
   ctx.fill();
   ctx.fillStyle = PALETTE.paper;
   ctx.font = 'bold 17px Georgia, serif';
-  ctx.fillText('JETTY →', 1205, 440);
+  // Below the tag ribbon, so the back-door tag never covers it.
+  ctx.fillText('JETTY →', 1205, 478);
   ctx.restore();
 
+  // Warm light behind Mbok Sri, so her dark silhouette reads against the wall.
+  paintGlow(ctx, 1020, 470, 130, 0.35);
   drawMbokSri(ctx, state, 1020, FIELD.groundY, state.time);
 }
 
@@ -123,8 +185,8 @@ export function warungHotspots(state, api) {
   return [
     {
       id: 'kerupukTin', label: 'Kerupuk tin', icon: 'hand',
-      rect: { x: 300, y: 500, w: 64, h: 56 }, tag: { x: 332, y: 480 },
-      walkTo: { x: 340, y: FIELD.groundY },
+      rect: { x: 246, y: 500, w: 64, h: 56 }, tag: { x: 278, y: 480 },
+      walkTo: { x: 290, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', ['A red tin of kerupuk, two coins a bag. Something small glints under it.']);
       },
@@ -145,7 +207,7 @@ export function warungHotspots(state, api) {
     },
     {
       id: 'mbokSri', label: 'Mbok Sri', icon: 'speech',
-      rect: { x: 940, y: 420, w: 160, h: 180 }, tag: { x: 960, y: 400 },
+      rect: { x: 940, y: 420, w: 160, h: 180 }, tag: { x: 1000, y: 380 },
       walkTo: { x: 940, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', ['Mbok Sri, round as a moon, tray always full. She misses nothing in her warung.']);
@@ -207,7 +269,7 @@ export function warungHotspots(state, api) {
     },
     {
       id: 'almanacWall', label: 'Tide almanac', icon: 'hand',
-      rect: { x: 470, y: 150, w: 120, h: 150 }, tag: { x: 530, y: 132 },
+      rect: { x: 470, y: 210, w: 120, h: 150 }, tag: { x: 360, y: 285 },
       walkTo: { x: 530, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', LINES.almanacWall);
@@ -233,7 +295,7 @@ export function warungHotspots(state, api) {
     },
     {
       id: 'oilTin', label: 'Spare oil tin', icon: 'hand',
-      rect: { x: 800, y: 520, w: 44, h: 50 }, tag: { x: 822, y: 470 },
+      rect: { x: 800, y: 520, w: 44, h: 50 }, tag: { x: 860, y: 430 },
       walkTo: { x: 800, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', ['The spare oil tin for the lighthouse lamp. Sri keeps it behind the counter.']);
@@ -252,7 +314,7 @@ export function warungHotspots(state, api) {
     },
     {
       id: 'backDoor', label: 'Back to the jetty', icon: 'door', door: true,
-      rect: { x: 1160, y: 420, w: 90, h: 160 }, tag: { x: 1205, y: 402 },
+      rect: { x: 1160, y: 420, w: 90, h: 160 }, tag: { x: 1210, y: 430 },
       walkTo: { x: 1150, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', ['The back door, out to the jetty and the dark sea.']);

@@ -77,11 +77,12 @@ export function paintClockRoom(ctx, state) {
   GEAR_POSITIONS.forEach((pos, i) => {
     drawGear(ctx, pos.x, pos.y, state.gears[i], GEAR_NAMES[i], state.gears[i] === [1, 2, 0][i]);
   });
-  // The almanac inset, when Laras carries the page.
+  // The almanac inset, when Laras carries the page: low enough that the
+  // banner ribbon (which ends near y 196) never covers its title.
   if (hasItem(state, 'almanac_page')) {
     ctx.fillStyle = PALETTE.paper;
     ctx.beginPath();
-    ctx.roundRect(60, 120, 190, 110, 8);
+    ctx.roundRect(60, 230, 230, 110, 8);
     ctx.fill();
     ctx.strokeStyle = PALETTE.ink;
     ctx.lineWidth = 2;
@@ -89,11 +90,11 @@ export function paintClockRoom(ctx, state) {
     ctx.fillStyle = PALETTE.ink;
     ctx.font = 'bold 18px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText('ALMANAC — TONIGHT', 74, 146);
+    ctx.fillText('ALMANAC — TONIGHT', 74, 256);
     ctx.font = '17px Georgia, serif';
-    ctx.fillText('Moon ◐ HALF', 74, 172);
-    ctx.fillText('Tide ● FULL', 74, 196);
-    ctx.fillText('Wind ○ NEW', 74, 220);
+    ctx.fillText('Moon ◐ HALF', 74, 282);
+    ctx.fillText('Tide ● FULL', 74, 306);
+    ctx.fillText('Wind ○ NEW', 74, 330);
   }
   // The stairs down, left.
   ctx.fillStyle = PALETTE.woodDark;

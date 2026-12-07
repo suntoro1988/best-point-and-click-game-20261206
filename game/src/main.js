@@ -351,10 +351,12 @@ function render() {
   drawHotspotLayer();
   drawDialogueBox(ctx, state);
   drawEventBanner(ctx, state);
-  drawToasts(ctx, state);
   drawTopBar(ctx, state);
   drawInventory(ctx, state);
   drawJournal(ctx, state);
+  // Toasts last (before the cursor) so a feedback line stays bright even while
+  // the journal's dim overlay is up.
+  drawToasts(ctx, state);
   if (state.shotCursor) {
     drawShotCursor(ctx, state.shotCursor.x, state.shotCursor.y, state.shotCursor.icon, state.shotCursor.tooltip);
   } else {

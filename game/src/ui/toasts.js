@@ -9,18 +9,21 @@ export function pushToast(state, text, color, seconds) {
   if (state.toasts.length > 3) state.toasts.shift();
 }
 
-/** Draw the live toasts, stacked above the inventory strip. */
+/** Draw the live toasts, stacked above the inventory strip. A toast that fires
+ *  while a dialogue is open sits just above the dialogue box instead of on top
+ *  of it; the age is clamped so a long-lived screenshot toast stays put. */
 export function drawToasts(ctx, state) {
   ctx.save();
   const live = state.toasts.filter((toast) => state.time <= toast.until);
   live.forEach((toast, i) => {
-    const age = state.time - (toast.until - 4);
+    const age = Math.min(4, Math.max(0, state.time - (toast.until - 4)));
     const alpha = Math.min(1, Math.max(0, (toast.until - state.time) / 1));
     ctx.globalAlpha = alpha;
     ctx.font = 'bold 22px Georgia, serif';
     const w = ctx.measureText(toast.text).width + 36;
     const x = 640 - w / 2;
-    const y = 640 - i * 40 - age * 6;
+    const baseY = state.dialogue ? (state.room === 'jetty' ? 320 : 462) : 640;
+    const y = baseY - i * 40 - age * 6;
     ctx.fillStyle = toast.color;
     ctx.beginPath();
     ctx.roundRect(x, y, w, 34, 8);

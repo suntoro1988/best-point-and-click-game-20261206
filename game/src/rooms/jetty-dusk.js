@@ -18,6 +18,69 @@ import { playSuccess } from '../audio/synth.js';
 export function paintJetty(ctx, state) {
   paintSky(ctx, state, 0, FIELD.sceneTop, FIELD.width, 336);
   paintSea(ctx, state, 0, 400, FIELD.width, 140);
+  // The waiting boats, still out on the water: one distant lantern on the
+  // horizon, so the sea is not empty and the tide gauge's promise reads true.
+  ctx.save();
+  paintGlow(ctx, 350, 386, 34, 0.6);
+  ctx.fillStyle = PALETTE.lampGlow;
+  ctx.beginPath();
+  ctx.arc(350, 386, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = PALETTE.woodDark;
+  ctx.beginPath();
+  ctx.moveTo(322, 398);
+  ctx.lineTo(378, 398);
+  ctx.lineTo(368, 408);
+  ctx.lineTo(332, 408);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.woodDark;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(350, 398);
+  ctx.lineTo(350, 372);
+  ctx.stroke();
+  // Warm-lit dusk clouds, low in the sky where the banner does not reach.
+  ctx.fillStyle = 'rgba(242, 163, 94, 0.30)';
+  for (const [cx, cy, cw] of [[420, 250, 150], [720, 225, 170], [150, 215, 120]]) {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, cw, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx + 40, cy - 12, cw * 0.6, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // A second waiting boat, mid-sea, its lantern lit like the first.
+  paintGlow(ctx, 700, 446, 30, 0.6);
+  ctx.fillStyle = PALETTE.lampGlow;
+  ctx.beginPath();
+  ctx.arc(700, 446, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = PALETTE.woodDark;
+  ctx.beginPath();
+  ctx.moveTo(666, 472);
+  ctx.lineTo(734, 472);
+  ctx.lineTo(724, 483);
+  ctx.lineTo(676, 483);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.woodDark;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(700, 472);
+  ctx.lineTo(700, 450);
+  ctx.stroke();
+  // Birds over the dusk sky, clear of the banner ribbon.
+  ctx.strokeStyle = 'rgba(42, 28, 20, 0.8)';
+  ctx.lineWidth = 2.5;
+  for (const [bx, by] of [[150, 130], [1220, 110]]) {
+    ctx.beginPath();
+    ctx.moveTo(bx - 10, by);
+    ctx.quadraticCurveTo(bx - 4, by - 7, bx, by);
+    ctx.quadraticCurveTo(bx + 4, by - 7, bx + 10, by);
+    ctx.stroke();
+  }
+  ctx.restore();
   // Stilt house on the left, over the water.
   ctx.save();
   ctx.fillStyle = PALETTE.woodDark;
@@ -245,7 +308,7 @@ export function jettyHotspots(state, api) {
     },
     {
       id: 'cat', label: 'Belang the cat', icon: 'speech',
-      rect: { x: 842, y: 520, w: 76, h: 80 }, tag: { x: 880, y: 478 },
+      rect: { x: 842, y: 520, w: 76, h: 80 }, tag: { x: 848, y: 470 },
       walkTo: { x: 820, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', [greetingForCat(state)]);
@@ -326,7 +389,7 @@ export function jettyHotspots(state, api) {
     },
     {
       id: 'pakDarto', label: 'Pak Darto', icon: 'speech',
-      rect: { x: 950, y: 470, w: 100, h: 130 }, tag: { x: 1000, y: 452 },
+      rect: { x: 950, y: 470, w: 100, h: 130 }, tag: { x: 1010, y: 430 },
       walkTo: { x: 940, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', ['Pak Darto, the retired keeper — tall, thin, white peci, and blind without his glasses.']);
@@ -375,7 +438,7 @@ export function jettyHotspots(state, api) {
     },
     {
       id: 'ropeCoil', label: 'Coil of rope', icon: 'hand',
-      rect: { x: 540, y: 572, w: 40, h: 28 }, tag: { x: 640, y: 478 },
+      rect: { x: 540, y: 572, w: 40, h: 28 }, tag: { x: 640, y: 440 },
       walkTo: { x: 560, y: FIELD.groundY },
       look() {
         showLine(state, 'Laras', 'laras', ['A coil of rope, salt-stiff and strong. Useful, if the cat climbs somewhere.']);

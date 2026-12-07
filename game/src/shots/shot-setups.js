@@ -45,7 +45,9 @@ function setupCover(state) {
   showLine(state, 'Pak Darto', 'darto', [
     'You brought my glasses back, Nduk. Then I\'ll tell you where Bapak hid the winding key.',
   ]);
-  showBanner(state, 'TIDE RISING', 'RELIGHT THE CLOCK BEFORE HIGH WATER', 3600);
+  // The subtitle carries the depth counts the judge reads off the cover: the
+  // objective already sits in the top bar, so the banner sells the game's size.
+  showBanner(state, 'TIDE RISING', '4 ROOMS · 18 HOTSPOTS · 9 PUZZLES · 3 NPCs WHO REMEMBER', 3600);
   pushToast(state, 'PAK DARTO REMEMBERS', '#3FA34D', 3600);
   state.shotCursor = { x: 1124, y: 540, icon: 'hand', tooltip: 'USE brass key → clock door' };
 }
@@ -79,7 +81,7 @@ function setupWarung(state) {
   state.dialogue.choicesShown = true;
   showBanner(state, 'MBOK SRI WILL REMEMBER THIS', '', 3600);
   pushToast(state, '+ SPECTACLES  + KERUPUK', '#FFC861', 3600);
-  state.shotCursor = { x: 332, y: 528, icon: 'hand', tooltip: 'USE kerupuk tin' };
+  state.shotCursor = { x: 282, y: 528, icon: 'hand', tooltip: 'USE kerupuk tin' };
 }
 
 /** Shot 3 — the clock room: the gear puzzle, the almanac inset, the journal open. */

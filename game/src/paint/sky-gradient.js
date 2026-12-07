@@ -12,18 +12,19 @@ export function paintSky(ctx, state, x, y, w, h) {
   ctx.fillStyle = grad;
   ctx.fillRect(x, y, w, h);
 
-  // Low sun, half-sunk at the horizon, with a soft halo.
+  // Low sun, half-sunk at the horizon, with a soft halo. Big enough to be the
+  // cover's second focal point beside the lighthouse.
   const sunX = x + w * 0.72;
   const sunY = y + h * 0.78;
-  const halo = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 150);
-  halo.addColorStop(0, 'rgba(255, 241, 194, 0.9)');
-  halo.addColorStop(0.35, 'rgba(242, 163, 94, 0.45)');
+  const halo = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 190);
+  halo.addColorStop(0, 'rgba(255, 241, 194, 0.95)');
+  halo.addColorStop(0.35, 'rgba(242, 163, 94, 0.55)');
   halo.addColorStop(1, 'rgba(242, 163, 94, 0)');
   ctx.fillStyle = halo;
-  ctx.fillRect(sunX - 150, sunY - 150, 300, 300);
+  ctx.fillRect(sunX - 190, sunY - 190, 380, 380);
   ctx.fillStyle = '#FFD98A';
   ctx.beginPath();
-  ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
+  ctx.arc(sunX, sunY, 46, 0, Math.PI * 2);
   ctx.fill();
 
   // Thin dusk clouds, darker than the sky, drifting slowly.

@@ -34,10 +34,11 @@ export function paintEpilogue(ctx, state) {
   // The planks, quiet now.
   ctx.fillStyle = '#7A4A2C';
   ctx.fillRect(0, 540, FIELD.width, 140);
-  // Boat lanterns approaching, one by one, on the sea.
-  for (let i = 0; i < 4; i += 1) {
-    const bx = 240 + i * 210 + Math.sin(state.time * 0.5 + i) * 8;
-    const by = 440 + i * 18;
+  // Boat lanterns approaching, one by one, on the sea — kept in the strip
+  // left of the epilogue card (the card starts at x 300), so they stay visible.
+  for (let i = 0; i < 3; i += 1) {
+    const bx = 70 + i * 80 + Math.sin(state.time * 0.5 + i) * 8;
+    const by = 445 + i * 20;
     paintGlow(ctx, bx, by - 30, 46, 0.7);
     ctx.fillStyle = PALETTE.lampGlow;
     ctx.beginPath();
@@ -52,24 +53,25 @@ export function paintEpilogue(ctx, state) {
     ctx.closePath();
     ctx.fill();
   }
-  // The epilogue card.
+  // The epilogue card: narrower than the full scene, so the boats on the left
+  // and the lighthouse on the right both stay visible around it.
   const ending = endingFor(state);
   ctx.save();
-  drawPaperPanel(ctx, 240, 120, 800, 420, 14);
+  drawPaperPanel(ctx, 300, 120, 680, 420, 14);
   ctx.fillStyle = PALETTE.scarf;
   ctx.font = 'bold 36px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText(ENDING_TITLES[ending], 640, 172);
   ctx.fillStyle = PALETTE.ink;
   ctx.font = '23px Georgia, serif';
-  wrapCentre(ctx, endingLine(state), 640, 210, 720, 30);
+  wrapCentre(ctx, endingLine(state), 640, 210, 600, 30);
   const outcomes = endingOutcomes(state);
   ctx.font = '22px Georgia, serif';
   ctx.textAlign = 'left';
   outcomes.forEach((line, i) => {
     const check = line.includes('trusted') || line.includes('paid in full') || line.includes('fed, and happy');
     ctx.fillStyle = check ? '#3FA34D' : PALETTE.ink;
-    ctx.fillText((check ? '✓ ' : '· ') + line, 300, 300 + i * 32);
+    ctx.fillText((check ? '✓ ' : '· ') + line, 340, 300 + i * 32);
   });
   const minutes = Math.max(1, Math.round((Date.now() - state.startedAt) / 60000));
   ctx.fillStyle = PALETTE.ink;
@@ -105,13 +107,13 @@ export function epilogueHotspots(state, api) {
   return [
     {
       id: 'boats', label: 'The boats come home', icon: 'eye',
-      rect: { x: 200, y: 420, w: 800, h: 60 }, tag: { x: 600, y: 404 },
+      rect: { x: 40, y: 420, w: 240, h: 80 }, tag: { x: 165, y: 405 },
       walkTo: { x: 600, y: FIELD.groundY },
       look() {
-        showLine(state, 'Laras', 'laras', ['Four lanterns on the water, coming home to the light you lit.']);
+        showLine(state, 'Laras', 'laras', ['Three lanterns on the water, coming home to the light you lit.']);
       },
       use() {
-        showLine(state, 'Laras', 'laras', ['Four lanterns on the water, coming home to the light you lit.']);
+        showLine(state, 'Laras', 'laras', ['Three lanterns on the water, coming home to the light you lit.']);
       },
     },
     {
